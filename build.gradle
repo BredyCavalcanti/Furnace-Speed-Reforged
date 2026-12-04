@@ -1,0 +1,81 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+group = 'br.kaister.furnacespeed'
+version = '1.0.3'
+
+base {
+    archivesName = 'Furnace-Speed-Reforged'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+
+            mods {
+                furnacespeedreforged {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+
+            mods {
+                furnacespeedreforged {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.23'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, 'furnacespeedreforged.refmap.json'
+    config 'furnacespeedreforged.mixins.json'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'Furnace Speed Reforged',
+            'Specification-Vendor': 'Kaister',
+            'Specification-Version': '1',
+            'Implementation-Title': 'Furnace Speed Reforged',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'Kaister',
+            'MixinConfigs': 'furnacespeedreforged.mixins.json'
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

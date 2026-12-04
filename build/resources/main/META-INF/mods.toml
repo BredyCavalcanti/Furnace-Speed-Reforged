@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="furnacespeedreforged"
+version="1.0.3"
+displayName="Furnace Speed Reforged"
+logoFile="FurnaceSpeedReforged_icon.png"
+authors="Kaister"
+description='''
+Adds the SetFurnaceSpeed gamerule, allowing standard furnace-based processing to run from vanilla speed up to 12800x speed.
+'''
+
+[[dependencies.furnacespeedreforged]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.furnacespeedreforged]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
