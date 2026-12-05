@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+.gradle-bootstrap/
+
+# IDEs
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.eclipse/
+.vscode/
+
+# Local Minecraft development
+run/
+logs/
+crash-reports/
+
+# Java
+*.class
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

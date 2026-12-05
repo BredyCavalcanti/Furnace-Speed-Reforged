@@ -1,9 +1,0 @@
-Manifest-Version: 1.0
-Specification-Title: Furnace Speed Reforged
-Specification-Vendor: Kaister
-Specification-Version: 1
-Implementation-Title: Furnace Speed Reforged
-Implementation-Version: 1.0.3
-Implementation-Vendor: Kaister
-MixinConfigs: furnacespeedreforged.mixins.json
-
